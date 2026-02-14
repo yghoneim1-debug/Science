@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science | The Biosphere for Suhaila</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --val-pink: #ffe4e6;
+            --val-red: #fb7185;
+            --val-dark: #881337;
+            --soft-white: #fffafa;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--val-pink);
+            overflow-x: hidden;
+            margin: 0;
+            color: var(--val-dark);
+        }
+
+        .valentine-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(251, 113, 133, 0.2);
+            animation: float 15s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link.active {
+            background-color: var(--val-red);
+            color: white;
+            transform: translateX(10px);
+        }
+
+        .page-transition {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .concept-card {
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .concept-card:hover {
+            transform: scale(1.02);
+            border-color: var(--val-red);
+        }
+
+        .hidden-content {
+            display: none;
+        }
+
+        .revealed {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; height: 0; }
+            to { opacity: 1; height: auto; }
+        }
+
+        /* Confetti Styles */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background-color: #fb7185;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="valentine-bg" id="heart-container"></div>
+
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 glass-panel m-4 flex flex-col p-6 shadow-xl z-10">
+            <div class="mb-10 text-center">
+                <h1 class="text-3xl font-bold text-rose-600 font-serif italic" style="font-family: 'Playfair Display', serif;">Science</h1>
+                <p class="text-xs tracking-widest uppercase mt-1 opacity-70">Learning for Suhaila</p>
+            </div>
+
+            <nav class="flex-1 space-y-4">
+                <div onclick="showPage('home')" id="nav-home" class="nav-link active flex items-center p-3 rounded-xl font-medium">
+                    <i class="fa-solid fa-house mr-3"></i> Welcome
+                </div>
+                <div onclick="showPage('lesson')" id="nav-lesson" class="nav-link flex items-center p-3 rounded-xl font-medium">
+                    <i class="fa-solid fa-book-open mr-3"></i> The Lesson
+                </div>
+                <div onclick="showPage('quiz')" id="nav-quiz" class="nav-link flex items-center p-3 rounded-xl font-medium">
+                    <i class="fa-solid fa-heart-pulse mr-3"></i> Knowledge Quiz
+                </div>
+                <div onclick="showPage('settings')" id="nav-settings" class="nav-link flex items-center p-3 rounded-xl font-medium">
+                    <i class="fa-solid fa-gear mr-3"></i> Settings
+                </div>
+            </nav>
+
+            <div class="mt-auto p-4 bg-rose-50 rounded-2xl text-center border border-rose-100">
+                <p class="text-xs font-bold text-rose-900 uppercase tracking-wider mb-1">Suhaila</p>
+                <p class="text-[10px] text-rose-500 font-bold uppercase tracking-[0.2em]">Valentine ADMIN</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto p-8 relative">
+            
+            <!-- Home Page -->
+            <section id="page-home" class="page-transition h-full flex items-center justify-center">
+                <div class="max-w-3xl text-center">
+                    <!-- Stats Badges -->
+                    <div class="flex justify-center gap-3 mb-6">
+                        <span class="inline-flex items-center px-4 py-1 bg-rose-500 text-white rounded-full text-xs font-bold shadow-sm">
+                            <i class="fa-solid fa-fire mr-2"></i> ADORATION STREAK: 5 DAYS
+                        </span>
+                        <span class="inline-flex items-center px-4 py-1 bg-amber-500 text-white rounded-full text-xs font-bold shadow-sm">
+                            <i class="fa-solid fa-bullseye mr-2"></i> GOAL: BIOSPHERE MASTER
+                        </span>
+                    </div>
+
+                    <span class="inline-block px-4 py-1 bg-rose-100 text-rose-600 rounded-full text-sm font-bold mb-4">FOR SUHAILA</span>
+                    <h2 class="text-5xl font-bold mb-6 text-rose-900 leading-tight">Fall in love with the world <br>around you.</h2>
+                    <p class="text-lg text-rose-800 mb-8 opacity-90">
+                        The Biosphere is the heart of our planet. Let's explore how it stays balanced and beautiful together. Ready to start your journey?
+                    </p>
+                    
+                    <div class="flex gap-4 justify-center">
+                        <button onclick="showPage('lesson')" class="bg-rose-500 hover:bg-rose-600 text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-rose-200 transition-all hover:-translate-y-1">
+                            Start Lesson <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6 mt-16">
+                        <div class="glass-panel p-6 text-left">
+                            <div class="w-10 h-10 bg-rose-200 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-bolt text-rose-600"></i>
+                            </div>
+                            <h4 class="font-bold mb-1 text-sm">Interactive</h4>
+                            <p class="text-[11px] opacity-80 uppercase tracking-tighter">Engagement Hub</p>
+                        </div>
+                        <div class="glass-panel p-6 text-left border-2 border-rose-300">
+                            <div class="w-10 h-10 bg-rose-300 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-flask-vial text-rose-900"></i>
+                            </div>
+                            <h4 class="font-bold mb-1 text-sm">Atmospheric Chemistry</h4>
+                            <p class="text-[11px] opacity-80 uppercase tracking-tighter">Current Subject</p>
+                        </div>
+                        <div class="glass-panel p-6 text-left">
+                            <div class="w-10 h-10 bg-rose-200 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-check text-rose-600"></i>
+                            </div>
+                            <h4 class="font-bold mb-1 text-sm">Feedback</h4>
+                            <p class="text-[11px] opacity-80 uppercase tracking-tighter">Quiz Results</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lesson Page -->
+            <section id="page-lesson" class="page-transition hidden max-w-4xl mx-auto py-10">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="h-px bg-rose-200 flex-1"></div>
+                    <h2 class="text-3xl font-bold text-rose-900">The Comprehensive Biosphere Guide</h2>
+                    <div class="h-px bg-rose-200 flex-1"></div>
+                </div>
+
+                <!-- Intro -->
+                <div class="glass-panel p-8 mb-8">
+                    <h3 class="text-xl font-bold text-rose-600 mb-4 flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center mr-3 text-sm font-bold">01</span>
+                        The Earth's Spheres
+                    </h3>
+                    <p class="mb-4 leading-relaxed text-lg">
+                        The Biosphere doesn't exist in a vacuum. It interacts with three other main components of Earth:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <p class="font-bold text-blue-700"><i class="fa-solid fa-droplet mr-2"></i>Hydrosphere</p>
+                            <p class="text-sm">All the water on Earth—oceans, rivers, and even clouds.</p>
+                        </div>
+                        <div class="bg-stone-100 p-4 rounded-xl border border-stone-200">
+                            <p class="font-bold text-stone-700"><i class="fa-solid fa-mountain mr-2"></i>Lithosphere</p>
+                            <p class="text-sm">The solid outer layer of the Earth (crust and upper mantle).</p>
+                        </div>
+                        <div class="bg-sky-50 p-4 rounded-xl border border-sky-100">
+                            <p class="font-bold text-sky-700"><i class="fa-solid fa-wind mr-2"></i>Atmosphere</p>
+                            <p class="text-sm">The gases surrounding the planet (Nitrogen, Oxygen, etc.).</p>
+                        </div>
+                    </div>
+                    <div class="bg-rose-50 p-4 rounded-xl border-l-4 border-rose-400">
+                        <p class="italic text-rose-900">**The Interaction:** The Biosphere is where all these meet. For example, a fish (Biosphere) needs water (Hydrosphere), dissolved oxygen (Atmosphere), and sits on the sea floor (Lithosphere).</p>
+                    </div>
+                </div>
+
+                <!-- Atmospheric Chemistry Section -->
+                <div class="glass-panel p-8 mb-8 border-l-8 border-rose-300">
+                    <h3 class="text-xl font-bold text-rose-600 mb-4 flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center mr-3 text-sm font-bold">02</span>
+                        Atmospheric Chemistry & Life
+                    </h3>
+                    <p class="mb-4">The atmosphere provides the essential "breath" of the biosphere. It is composed primarily of:</p>
+                    <ul class="grid grid-cols-2 gap-2 mb-6 text-sm font-medium">
+                        <li class="flex items-center"><i class="fa-solid fa-circle-dot text-rose-400 mr-2 text-[8px]"></i> Nitrogen (78%) - Essential for Proteins</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-dot text-rose-400 mr-2 text-[8px]"></i> Oxygen (21%) - For Respiration</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-dot text-rose-400 mr-2 text-[8px]"></i> Argon (0.9%)</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-dot text-rose-400 mr-2 text-[8px]"></i> Carbon Dioxide (0.04%) - For Photosynthesis</li>
+                    </ul>
+                    <div class="bg-white/50 p-4 rounded-xl">
+                        <h4 class="font-bold text-rose-900 mb-2">The Layers of Atmosphere:</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Troposphere:</strong> Where we live and where weather occurs.</p>
+                            <p><strong>Stratosphere:</strong> Contains the Ozone Layer (protects us from UV rays).</p>
+                            <p><strong>Mesosphere:</strong> Where meteors burn up.</p>
+                            <p><strong>Thermosphere:</strong> Where satellites orbit and auroras happen.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ecosystem Stability -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="glass-panel p-8">
+                        <h3 class="text-xl font-bold text-rose-600 mb-4 flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center mr-3 text-sm font-bold">03</span>
+                            Trophic Levels
+                        </h3>
+                        <p class="text-sm mb-4">Energy flows through an ecosystem in one direction, usually starting from the sun.</p>
+                        <div class="space-y-3">
+                            <div class="p-2 bg-green-50 border border-green-200 rounded-lg text-xs">
+                                <strong>Producers (Autotrophs):</strong> Plants that make their own food via photosynthesis.
+                            </div>
+                            <div class="p-2 bg-orange-50 border border-orange-200 rounded-lg text-xs">
+                                <strong>Consumers (Heterotrophs):</strong> Animals that eat plants or other animals.
+                            </div>
+                            <div class="p-2 bg-stone-50 border border-stone-200 rounded-lg text-xs">
+                                <strong>Decomposers:</strong> Fungi/Bacteria that break down dead matter, returning nutrients to the soil.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-8">
+                        <h3 class="text-xl font-bold text-rose-600 mb-4 flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center mr-3 text-sm font-bold">04</span>
+                            Biodiversity & Stability
+                        </h3>
+                        <p class="text-sm mb-4">Why is biodiversity so important for stability?</p>
+                        <p class="text-sm leading-relaxed">
+                            A highly diverse ecosystem is more **resilient**. If one species gets a disease or dies out, others can fill its role in the food web. In a low-diversity system (like a corn field), a single pest can destroy the entire system.
+                        </p>
+                        <div class="mt-4 p-3 bg-rose-50 rounded-lg text-xs italic">
+                            "The more connections in the web, the harder it is to break."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Homeostasis & Feedback Loops -->
+                <div class="glass-panel p-8 mb-8 bg-rose-900 text-white border-none shadow-2xl">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                         Homeostasis & Feedback Loops
+                    </h3>
+                    <p class="opacity-90 mb-6">Homeostasis is the state of steady internal conditions maintained by living systems. In the biosphere, this is often managed by <strong>Negative Feedback Loops</strong>.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-4 bg-white/10 rounded-xl border border-white/20">
+                            <h4 class="font-bold text-rose-200 mb-2">Negative Feedback</h4>
+                            <p class="text-xs leading-relaxed">System acts to reverse a change. (Example: If there are too many deer, food becomes scarce, deer population drops back to normal). This creates **Stability**.</p>
+                        </div>
+                        <div class="p-4 bg-white/10 rounded-xl border border-white/20">
+                            <h4 class="font-bold text-rose-200 mb-2">Positive Feedback</h4>
+                            <p class="text-xs leading-relaxed">System acts to amplify a change. (Example: Global warming melts ice, less sun is reflected, Earth gets even warmer). This can lead to **Instability**.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Concept Reveal -->
+                <div class="glass-panel p-8 mb-8">
+                     <h3 class="text-xl font-bold text-rose-600 mb-4">The "Goldilocks" Planet</h3>
+                     <p class="mb-4">Earth is uniquely suited for the Biosphere because of its distance from the sun, presence of liquid water, and a protective magnetic field.</p>
+                     <div class="bg-rose-50 p-4 rounded-xl border-l-4 border-rose-400 cursor-help" onclick="toggleReveal('def2')">
+                        <p class="font-bold text-rose-700">Click to reveal the final takeaway for Suhaila...</p>
+                        <p id="def2" class="hidden-content mt-2 italic text-rose-900">Understanding the Biosphere isn't just about facts; it's about realizing that everything is connected. When we protect one part of nature, we protect ourselves and the future of all life! 🌍❤️</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="showPage('quiz')" class="bg-rose-500 text-white px-10 py-4 rounded-2xl font-bold shadow-lg hover:bg-rose-600 transition-all">
+                        Take the Biosphere Master Quiz! <i class="fa-solid fa-chevron-right ml-2"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Quiz Page -->
+            <section id="page-quiz" class="page-transition hidden max-w-2xl mx-auto py-10">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-rose-900">Knowledge Quiz</h2>
+                    <p class="text-rose-600 italic">Let's see what you've learned, Suhaila!</p>
+                </div>
+
+                <div id="quiz-container" class="glass-panel p-10 shadow-2xl">
+                    <!-- Quiz will be injected here by JS -->
+                </div>
+
+                <div id="quiz-results" class="hidden glass-panel p-10 text-center">
+                    <h3 class="text-4xl font-bold mb-4 text-rose-600">Wonderful!</h3>
+                    <p id="score-text" class="text-xl mb-6"></p>
+                    <button onclick="resetQuiz()" class="bg-rose-500 text-white px-8 py-3 rounded-xl font-bold">Try Again</button>
+                    <button onclick="showPage('home')" class="ml-4 text-rose-600 font-bold underline">Back to Home</button>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="page-settings" class="page-transition hidden max-w-2xl mx-auto py-10 text-center">
+                <div class="glass-panel p-10">
+                    <h2 class="text-3xl font-bold text-rose-900 mb-6">Settings</h2>
+                    <div class="space-y-6 text-left">
+                        <div class="flex justify-between items-center p-4 bg-white/50 rounded-xl border border-rose-100">
+                            <span class="font-medium">Background Music</span>
+                            <button id="set-music" onclick="toggleSetting('set-music')" class="px-4 py-1 rounded-full bg-rose-200 text-rose-700 font-bold text-sm transition-all">OFF</button>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-white/50 rounded-xl border border-rose-100">
+                            <span class="font-medium">Animations</span>
+                            <button id="set-anim" onclick="toggleSetting('set-anim')" class="px-4 py-1 rounded-full bg-rose-500 text-white font-bold text-sm transition-all">ON</button>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-white/50 rounded-xl border border-rose-100">
+                            <span class="font-medium">Accessibility Mode</span>
+                            <button id="set-access" onclick="toggleSetting('set-access')" class="px-4 py-1 rounded-full bg-rose-200 text-rose-700 font-bold text-sm transition-all">OFF</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- UI Modal for feedback (replaces alert) -->
+    <div id="feedback-modal" class="fixed inset-0 flex items-center justify-center z-[100] pointer-events-none opacity-0 transition-opacity duration-300">
+        <div id="feedback-content" class="bg-white px-8 py-4 rounded-2xl shadow-2xl border-2 border-rose-200 transform scale-90 transition-transform duration-300">
+            <span id="feedback-msg" class="text-xl font-bold text-rose-600"></span>
+        </div>
+    </div>
+
+    <script>
+        // Settings State
+        const settings = {
+            music: false,
+            anim: true,
+            access: false
+        };
+
+        function toggleSetting(id) {
+            const btn = document.getElementById(id);
+            const isOff = btn.innerText === "OFF";
+            
+            if (isOff) {
+                btn.innerText = "ON";
+                btn.classList.remove('bg-rose-200', 'text-rose-700');
+                btn.classList.add('bg-rose-500', 'text-white');
+            } else {
+                btn.innerText = "OFF";
+                btn.classList.remove('bg-rose-500', 'text-white');
+                btn.classList.add('bg-rose-200', 'text-rose-700');
+            }
+
+            // Handle Logic Changes
+            if (id === 'set-anim') {
+                const container = document.getElementById('heart-container');
+                container.style.display = (btn.innerText === "ON") ? 'block' : 'none';
+            }
+        }
+
+        // Background Animation
+        function createHearts() {
+            const container = document.getElementById('heart-container');
+            const icons = ['fa-heart', 'fa-leaf', 'fa-seedling'];
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('i');
+                const icon = icons[Math.floor(Math.random() * icons.length)];
+                heart.classList.add('fa-solid', icon, 'heart');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.animationDuration = Math.random() * 10 + 10 + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('section').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            document.getElementById('nav-' + pageId).classList.add('active');
+            
+            if(pageId === 'quiz') {
+                startQuiz();
+            }
+        }
+
+        function toggleReveal(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden-content');
+            el.classList.toggle('revealed');
+        }
+
+        // Quiz Logic
+        const quizData = [
+            { q: "What is the Biosphere?", a: ["Only the atmosphere", "The global sum of all ecosystems", "Just the deep ocean"], c: 1 },
+            { q: "Which of these is an 'Abiotic' factor?", a: ["Sunlight", "Bacterial fungi", "Earthworms"], c: 0 },
+            { q: "What is 'Biodiversity'?", a: ["Variety of life in an area", "A type of plant", "The study of rocks"], c: 0 },
+            { q: "The ability of a system to stay stable despite changes is called:", a: ["Photosynthesis", "Homeostasis", "Gravity"], c: 1 },
+            { q: "What provides the primary energy for most of the biosphere?", a: ["Volcanoes", "The Sun", "Wind"], c: 1 },
+            { q: "Which part of the Earth is NOT part of the Biosphere?", a: ["Atmosphere", "The Core", "Hydrosphere"], c: 1 },
+            { q: "How do humans most commonly disrupt biosphere stability?", a: ["Planting flowers", "Pollution and Deforestation", "Hiking"], c: 1 },
+            { q: "What happens when biodiversity increases in an ecosystem?", a: ["Stability usually increases", "Stability decreases", "Nothing changes"], c: 0 },
+            { q: "Which is a 'Biotic' factor?", a: ["Temperature", "pH level", "Predators"], c: 2 },
+            { q: "To maintain the biosphere, we should focus on:", a: ["Using up all coal", "Conservation and Sustainability", "Paving over forests"], c: 1 }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = quizData[currentQuestion];
+            let html = `
+                <div class="mb-6">
+                    <span class="text-rose-400 font-bold uppercase tracking-widest text-xs">Question ${currentQuestion + 1} of 10</span>
+                    <h3 class="text-2xl font-bold mt-2 text-rose-900">${q.q}</h3>
+                </div>
+                <div class="space-y-4">
+            `;
+            q.a.forEach((opt, i) => {
+                html += `
+                    <button onclick="checkAnswer(${i})" class="w-full text-left p-4 rounded-xl border-2 border-rose-100 hover:border-rose-400 hover:bg-rose-50 transition-all font-medium">
+                        ${opt}
+                    </button>
+                `;
+            });
+            html += `</div>`;
+            document.getElementById('quiz-container').innerHTML = html;
+        }
+
+        function showFeedback(msg, isSuccess) {
+            const modal = document.getElementById('feedback-modal');
+            const content = document.getElementById('feedback-content');
+            const text = document.getElementById('feedback-msg');
+            
+            text.innerText = msg;
+            text.className = isSuccess ? "text-xl font-bold text-green-600" : "text-xl font-bold text-rose-600";
+            
+            modal.style.opacity = "1";
+            content.style.transform = "scale(1)";
+            
+            if(isSuccess) triggerConfetti();
+
+            setTimeout(() => {
+                modal.style.opacity = "0";
+                content.style.transform = "scale(0.9)";
+            }, 1000);
+        }
+
+        function checkAnswer(idx) {
+            if (idx === quizData[currentQuestion].c) {
+                score++;
+                showFeedback("Correct! ❤️", true);
+            } else {
+                showFeedback("Not quite! Try to remember the lesson.", false);
+            }
+
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < quizData.length) {
+                    renderQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1200);
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+            document.getElementById('score-text').innerText = `You scored ${score} out of 10!`;
+            if(score >= 8) triggerConfetti();
+        }
+
+        function resetQuiz() {
+            startQuiz();
+        }
+
+        // Love Confetti Effect
+        function triggerConfetti() {
+            for(let i=0; i<30; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.innerHTML = Math.random() > 0.5 ? '❤️' : '🌸';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-20px';
+                confetti.style.backgroundColor = 'transparent';
+                confetti.style.fontSize = '24px';
+                confetti.style.position = 'fixed';
+                confetti.style.zIndex = '1000';
+                document.body.appendChild(confetti);
+
+                const animation = confetti.animate([
+                    { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translateY(100vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 1000,
+                    easing: 'ease-out'
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        window.onload = () => {
+            createHearts();
+        };
+    </script>
+</body>
+</html>
